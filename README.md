@@ -60,10 +60,17 @@ A hardened, source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** con
 | Arcane | `3.5.0` |
 | Arcane Commit | `ef5eaf74fad7` |
 | Go | `1.27.5` |
-| Base OS | `Debian 13 (trixie-slim)` |
+| Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
+| Compressed size (per arch) | `amd64: 87.5 MB, arm64: 84.5 MB` |
+| Last verified build (UTC) | `2026-12-27` |
+| Published multi-arch digest | `dgcosenza/arcane@sha256:9356f97088b7c1fb2290a5940790a9cffd1b9823dc2d386773282e54558c57ee` |
+| GHCR mirror | `ghcr.io/dgcosenza/arcane@sha256:9356f97088b7c1fb2290a5940790a9cffd1b9823dc2d386773282e54558c57ee` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/arcane@sha256:9356f97088b7c1fb2290a5940790a9cffd1b9823dc2d386773282e54558c57ee` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (16 upstream-unfixed) |
+
+Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-119586`, `CVE-2026-146838`, `CVE-2026-154739`, `CVE-2026-154740`, `CVE-2026-16742`, `CVE-2026-54369` (+6 more in CI artifacts).
 <!-- versions:end -->
 
 ---
