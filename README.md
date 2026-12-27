@@ -65,9 +65,9 @@ A hardened, source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** con
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 87.5 MB, arm64: 84.5 MB` |
 | Last verified build (UTC) | `2026-12-27` |
-| Published multi-arch digest | `dgcosenza/arcane@sha256:9356f97088b7c1fb2290a5940790a9cffd1b9823dc2d386773282e54558c57ee` |
-| GHCR mirror | `ghcr.io/dgcosenza/arcane@sha256:9356f97088b7c1fb2290a5940790a9cffd1b9823dc2d386773282e54558c57ee` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/arcane@sha256:9356f97088b7c1fb2290a5940790a9cffd1b9823dc2d386773282e54558c57ee` |
+| Published multi-arch digest | `dgcosenza/arcane@sha256:6d9c612e930b4342da811bcfb84acc45eac00ad16276d0fd09018782aad81220` |
+| GHCR mirror | `ghcr.io/dgcosenza/arcane@sha256:6d9c612e930b4342da811bcfb84acc45eac00ad16276d0fd09018782aad81220` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/arcane@sha256:6d9c612e930b4342da811bcfb84acc45eac00ad16276d0fd09018782aad81220` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (16 upstream-unfixed) |
 
