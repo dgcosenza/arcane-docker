@@ -1,0 +1,31 @@
+{
+  "image": "dgcosenza/arcane",
+  "upstream_name": "getarcaneapp/arcane",
+  "upstream_license": "BSD-3-Clause",
+  "packaging_license": "MIT",
+  "upstream_version": "3.5.0",
+  "upstream_commit": "ef5eaf74fad7ee7a2524b402c89209082bdb8536",
+  "changelog_version": "3.5.0",
+  "architectures": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "sizes_mb": {},
+  "signed": true,
+  "slsa_provenance": true,
+  "components": {
+    "Arcane": "3.5.0",
+    "Arcane Commit": "ef5eaf74fad7ee7a2524b402c89209082bdb8536",
+    "Go": "1.27.5",
+    "Base OS": "Debian 13 (trixie-slim)"
+  },
+  "base_image": "debian:trixie-slim",
+  "base_digest": "sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+  "debian_version": "13",
+  "build_date": "2026-12-27",
+  "built_at_utc": "",
+  "image_digest": "",
+  "ghcr_digest": "",
+  "fixable_critical_high": 0,
+  "unfixed_cves": []
+}

@@ -1,0 +1,73 @@
+services:
+  docker-socket-proxy:
+    image: tecnativa/docker-socket-proxy:0.4.2
+    container_name: arcane-docker-proxy
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /run:rw,noexec,nosuid,size=16m
+    environment:
+      EVENTS: "1"
+      PING: "1"
+      VERSION: "1"
+      POST: "1"
+      AUTH: "1"
+      BUILD: "1"
+      COMMIT: "1"
+      CONTAINERS: "1"
+      DISTRIBUTION: "1"
+      EXEC: "1"
+      GRPC: "1"
+      IMAGES: "1"
+      INFO: "1"
+      NETWORKS: "1"
+      SESSION: "1"
+      SYSTEM: "1"
+      VOLUMES: "1"
+      CONFIGS: "0"
+      NODES: "0"
+      SECRETS: "0"
+      SERVICES: "0"
+      SWARM: "0"
+      TASKS: "0"
+      PLUGINS: "0"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - arcane-internal
+
+  arcane:
+    image: dgcosenza/arcane:latest
+    container_name: arcane
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    volumes:
+      - arcane-data:/app/data
+    ports:
+      - "127.0.0.1:3552:3552"
+    environment:
+      TZ: UTC
+      ARCANE_ENCRYPTION_KEY: "${ARCANE_ENCRYPTION_KEY:?Set ARCANE_ENCRYPTION_KEY (openssl rand -base64 32)}"
+      DOCKER_HOST: tcp://docker-socket-proxy:2375
+    depends_on:
+      - docker-socket-proxy
+    networks:
+      - arcane-internal
+    stop_grace_period: 15s
+
+networks:
+  arcane-internal:
+    driver: bridge
+
+volumes:
+  arcane-data:
