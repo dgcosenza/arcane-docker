@@ -3,8 +3,8 @@
 ARG VITE_PLUS_BASE=ghcr.io/voidzero-dev/vite-plus:1.12.0@sha256:3f8cc3c3c4e1ae9f506a369ac9552774e8bb51c32546f35a5dd2d41f6a49be2a
 ARG GO_BASE=golang:1.27.5-trixie@sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50
 ARG DEBIAN_BASE=debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
-ARG ARCANE_VERSION=3.5.0
-ARG ARCANE_COMMIT=ef5eaf74fad7ee7a2524b402c89209082bdb8536
+ARG ARCANE_VERSION=3.5.1
+ARG ARCANE_COMMIT=ace4bf68bd9f45a0ed74ac42b66199d40ca27c4c
 
 ARG IMAGE_CREATED=""
 ARG IMAGE_REVISION=""
@@ -27,7 +27,15 @@ RUN set -eux; \
         test "${ACTUAL_COMMIT}" = "${ARCANE_COMMIT}"; \
     fi; \
     printf '%s\n' "${ACTUAL_COMMIT}" > /src/.resolved-commit; \
-    rm -rf /src/.git
+    rm -rf /src/.git; \
+    mkdir -p /src/packages /src-manifests; \
+    cp /src/package.json /src/pnpm-lock.yaml /src/pnpm-workspace.yaml /src-manifests/; \
+    for pkg in /src/frontend/package.json /src/tests/package.json /src/packages/*/package.json; do \
+        [ -f "${pkg}" ] || continue; \
+        rel="${pkg#/src/}"; \
+        install -d "/src-manifests/$(dirname "${rel}")"; \
+        cp "${pkg}" "/src-manifests/${rel}"; \
+    done
 
 # ---- Stage 2: compile SvelteKit frontend assets ----------------------------
 FROM ${VITE_PLUS_BASE} AS frontend-builder
@@ -35,17 +43,21 @@ FROM ${VITE_PLUS_BASE} AS frontend-builder
 ENV CI=true
 WORKDIR /app
 
-COPY --from=source --chown=vp:vp /src/package.json /src/pnpm-lock.yaml /src/pnpm-workspace.yaml ./
-COPY --from=source --chown=vp:vp /src/frontend/package.json ./frontend/package.json
-COPY --from=source --chown=vp:vp /src/tests/package.json ./tests/package.json
+COPY --from=source --chown=vp:vp /src-manifests/ ./
 
 RUN set -eu; \
-    vp install --frozen-lockfile --filter ./frontend; \
+    set -- --filter ./frontend; \
+    for pkg in ./packages/*/package.json; do \
+        [ -f "${pkg}" ] || continue; \
+        set -- "$@" --filter "${pkg%/package.json}"; \
+    done; \
+    vp install --frozen-lockfile "$@"; \
     printf 'NODE_VERSION=%s\nSVELTEKIT_VERSION=v%s\n' \
         "$(vp node --version)" \
         "$(vp -C frontend node -p 'require("@sveltejs/kit/package.json").version')" \
         > /tmp/arcane-frontend-build.env
 
+COPY --from=source --chown=vp:vp /src/packages ./packages
 COPY --from=source --chown=vp:vp /src/frontend ./frontend
 
 ENV BUILD_PATH=dist \
