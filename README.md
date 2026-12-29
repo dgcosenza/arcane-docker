@@ -65,18 +65,11 @@ A hardened, source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** con
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 90.1 MB, arm64: 87.0 MB` |
 | Last verified build (UTC) | `2026-12-29` |
-| Published multi-arch digest | `dgcosenza/arcane@sha256:e51ffd24754f1a41be213364f1ec42a98b3b5c116ad82ce5c9155157e90e9872` |
-| GHCR mirror | `ghcr.io/dgcosenza/arcane@sha256:e51ffd24754f1a41be213364f1ec42a98b3b5c116ad82ce5c9155157e90e9872` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/arcane@sha256:e51ffd24754f1a41be213364f1ec42a98b3b5c116ad82ce5c9155157e90e9872` |
+| Published multi-arch digest | `dgcosenza/arcane@sha256:215885048d3a3337d15de276c90c66c0df7939b078f9ccd630c064160bbe58fb` |
+| GHCR mirror | `ghcr.io/dgcosenza/arcane@sha256:215885048d3a3337d15de276c90c66c0df7939b078f9ccd630c064160bbe58fb` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/arcane@sha256:215885048d3a3337d15de276c90c66c0df7939b078f9ccd630c064160bbe58fb` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (16 upstream-unfixed) |
-
-**Recent upstream changes:**
-- > [!NOTE]
-- > This release fixes slow database queries and page loads, makes the interface and forms consistent across the app, and expands the CLI to cover most Arcane features. Registry pass
-- Load only the active language in the frontend (#5890, @kmendell)
-- Compress live streams (#5889, @kmendell)
-- Cache static assets on first use (#5888, @kmendell)
 
 Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-119586`, `CVE-2026-146838`, `CVE-2026-154739`, `CVE-2026-154740`, `CVE-2026-16742`, `CVE-2026-54369` (+6 more in CI artifacts).
 <!-- versions:end -->
