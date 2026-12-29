@@ -4,6 +4,20 @@ All notable changes to `dgcosenza/arcane` are documented in this file.
 
 Maintained by **Daniel G. Cosenza from FNX Labs**.
 
+## [3.5.1] - 2026-12-29
+
+### Automated Daily Build
+- Verified components: Arcane `3.5.1`, Arcane Commit `ace4bf68bd9f`, Go `1.27.5`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - > [!NOTE]
+  - > This release fixes slow database queries and page loads, makes the interface and forms consistent across the app, and expands the CLI to cover most Arcane features. Registry pass
+  - Load only the active language in the frontend (#5890, @kmendell)
+  - Compress live streams (#5889, @kmendell)
+  - Cache static assets on first use (#5888, @kmendell)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (16 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/arcane@sha256:e51ffd24754f1a41be213364f1ec42a98b3b5c116ad82ce5c9155157e90e9872` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
 ## [3.5.0] - 2026-12-27
 
 ### Automated Daily Build
