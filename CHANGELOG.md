@@ -4,6 +4,20 @@ All notable changes to `dgcosenza/arcane` are documented in this file.
 
 Maintained by **Daniel G. Cosenza from FNX Labs**.
 
+## [3.6.0] - 2026-12-31
+
+### Automated Daily Build
+- Verified components: Arcane `3.6.0`, Arcane Commit `124d55d9036b`, Go `1.27.5`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - > [!NOTE]
+  - > This release adds SFTP and Google Drive backup destinations, Bitwarden Secrets Manager as a built-in secret provider, an interactive agent installer, authenticator app two-factor
+  - **Backups, secrets, and GitOps**
+  - Add SFTP and Google Drive backup destinations (#6049, @kmendell)
+  - Add Bitwarden Secrets Manager as a built-in secret provider (#6055, @kmendell)
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (17 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/arcane@sha256:17c5655fe116c5b7ea339b95d86f9e914e2c187a586e0936765e8796f934bdf3` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
 ## [3.5.1] - 2026-12-30
 
 ### Automated Daily Build

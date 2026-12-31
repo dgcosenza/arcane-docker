@@ -3,32 +3,32 @@
   "upstream_name": "getarcaneapp/arcane",
   "upstream_license": "BSD-3-Clause",
   "packaging_license": "MIT",
-  "upstream_version": "3.5.1",
-  "upstream_commit": "ace4bf68bd9f45a0ed74ac42b66199d40ca27c4c",
-  "changelog_version": "3.5.1",
+  "upstream_version": "3.6.0",
+  "upstream_commit": "124d55d9036b8105115aabb4b201258e04d6bfcb",
+  "changelog_version": "3.6.0",
   "architectures": [
     "linux/amd64",
     "linux/arm64"
   ],
   "sizes_mb": {
-    "amd64": "90.1",
-    "arm64": "87.0"
+    "amd64": "90.7",
+    "arm64": "87.6"
   },
   "signed": true,
   "slsa_provenance": true,
   "components": {
-    "Arcane": "3.5.1",
-    "Arcane Commit": "ace4bf68bd9f45a0ed74ac42b66199d40ca27c4c",
+    "Arcane": "3.6.0",
+    "Arcane Commit": "124d55d9036b8105115aabb4b201258e04d6bfcb",
     "Go": "1.27.5",
     "Base OS": "Debian 13.8 (trixie-slim)"
   },
   "base_image": "debian:trixie-slim",
   "base_digest": "sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
   "debian_version": "13.8",
-  "build_date": "2026-12-30",
-  "built_at_utc": "2026-12-30T17:38:11Z",
-  "image_digest": "dgcosenza/arcane@sha256:a304a94b67013758ddf558ca7ddac9a90773a2653652986f370331c0f9b9b19f",
-  "ghcr_digest": "ghcr.io/dgcosenza/arcane@sha256:a304a94b67013758ddf558ca7ddac9a90773a2653652986f370331c0f9b9b19f",
+  "build_date": "2026-12-31",
+  "built_at_utc": "2026-12-31T17:50:17Z",
+  "image_digest": "dgcosenza/arcane@sha256:17c5655fe116c5b7ea339b95d86f9e914e2c187a586e0936765e8796f934bdf3",
+  "ghcr_digest": "ghcr.io/dgcosenza/arcane@sha256:17c5655fe116c5b7ea339b95d86f9e914e2c187a586e0936765e8796f934bdf3",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2025-69720",
@@ -39,6 +39,7 @@
     "CVE-2026-146838",
     "CVE-2026-154739",
     "CVE-2026-154740",
+    "CVE-2026-159452",
     "CVE-2026-16742",
     "CVE-2026-54369",
     "CVE-2026-76642",

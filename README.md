@@ -58,20 +58,27 @@ A hardened, source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** con
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| Arcane | `3.5.1` |
-| Arcane Commit | `ace4bf68bd9f` |
+| Arcane | `3.6.0` |
+| Arcane Commit | `124d55d9036b` |
 | Go | `1.27.5` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
-| Compressed size (per arch) | `amd64: 90.1 MB, arm64: 87.0 MB` |
-| Last verified build (UTC) | `2026-12-30` |
-| Published multi-arch digest | `dgcosenza/arcane@sha256:a304a94b67013758ddf558ca7ddac9a90773a2653652986f370331c0f9b9b19f` |
-| GHCR mirror | `ghcr.io/dgcosenza/arcane@sha256:a304a94b67013758ddf558ca7ddac9a90773a2653652986f370331c0f9b9b19f` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/arcane@sha256:a304a94b67013758ddf558ca7ddac9a90773a2653652986f370331c0f9b9b19f` |
+| Compressed size (per arch) | `amd64: 90.7 MB, arm64: 87.6 MB` |
+| Last verified build (UTC) | `2026-12-31` |
+| Published multi-arch digest | `dgcosenza/arcane@sha256:17c5655fe116c5b7ea339b95d86f9e914e2c187a586e0936765e8796f934bdf3` |
+| GHCR mirror | `ghcr.io/dgcosenza/arcane@sha256:17c5655fe116c5b7ea339b95d86f9e914e2c187a586e0936765e8796f934bdf3` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/arcane@sha256:17c5655fe116c5b7ea339b95d86f9e914e2c187a586e0936765e8796f934bdf3` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (16 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (17 upstream-unfixed) |
 
-Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-119586`, `CVE-2026-146838`, `CVE-2026-154739`, `CVE-2026-154740`, `CVE-2026-16742`, `CVE-2026-54369` (+6 more in CI artifacts).
+**Recent upstream changes:**
+- > [!NOTE]
+- > This release adds SFTP and Google Drive backup destinations, Bitwarden Secrets Manager as a built-in secret provider, an interactive agent installer, authenticator app two-factor
+- **Backups, secrets, and GitOps**
+- Add SFTP and Google Drive backup destinations (#6049, @kmendell)
+- Add Bitwarden Secrets Manager as a built-in secret provider (#6055, @kmendell)
+
+Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-119586`, `CVE-2026-146838`, `CVE-2026-154739`, `CVE-2026-154740`, `CVE-2026-159452`, `CVE-2026-16742` (+7 more in CI artifacts).
 <!-- versions:end -->
 
 ---
