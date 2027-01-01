@@ -31,6 +31,8 @@
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
+> **What it is for (DevOps, Git & Tooling):** Modern web UI for managing Docker hosts, containers, Compose stacks, images, volumes, and networks from a single browser dashboard.
+
 A hardened, source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** container image of [Arcane](https://github.com/getarcaneapp/arcane), the modern self-hosted Docker management UI for containers, Compose stacks, images, volumes, networks, GitOps syncs, and remote agents. Built natively from official `getarcaneapp/arcane` frontend and Go backend source as a single static binary (`CGO_ENABLED=0`) with embedded SvelteKit assets and copied into a minimal flattened runtime stage. Maintained by **Daniel G. Cosenza from FNX Labs**.
 
 - **Docker Hub:** [`dgcosenza/arcane`](https://hub.docker.com/r/dgcosenza/arcane)
