@@ -64,19 +64,12 @@ A hardened, source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** con
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 90.7 MB, arm64: 87.6 MB` |
-| Last verified build (UTC) | `2026-12-31` |
-| Published multi-arch digest | `dgcosenza/arcane@sha256:17c5655fe116c5b7ea339b95d86f9e914e2c187a586e0936765e8796f934bdf3` |
-| GHCR mirror | `ghcr.io/dgcosenza/arcane@sha256:17c5655fe116c5b7ea339b95d86f9e914e2c187a586e0936765e8796f934bdf3` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/arcane@sha256:17c5655fe116c5b7ea339b95d86f9e914e2c187a586e0936765e8796f934bdf3` |
+| Last verified build (UTC) | `2027-01-01` |
+| Published multi-arch digest | `dgcosenza/arcane@sha256:73c17ac1154ca5ad81e52c5afc862c08f341f36e970b13c3c113d8bf483a178b` |
+| GHCR mirror | `ghcr.io/dgcosenza/arcane@sha256:73c17ac1154ca5ad81e52c5afc862c08f341f36e970b13c3c113d8bf483a178b` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/arcane@sha256:73c17ac1154ca5ad81e52c5afc862c08f341f36e970b13c3c113d8bf483a178b` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (17 upstream-unfixed) |
-
-**Recent upstream changes:**
-- > [!NOTE]
-- > This release adds SFTP and Google Drive backup destinations, Bitwarden Secrets Manager as a built-in secret provider, an interactive agent installer, authenticator app two-factor
-- **Backups, secrets, and GitOps**
-- Add SFTP and Google Drive backup destinations (#6049, @kmendell)
-- Add Bitwarden Secrets Manager as a built-in secret provider (#6055, @kmendell)
 
 Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-119586`, `CVE-2026-146838`, `CVE-2026-154739`, `CVE-2026-154740`, `CVE-2026-159452`, `CVE-2026-16742` (+7 more in CI artifacts).
 <!-- versions:end -->
