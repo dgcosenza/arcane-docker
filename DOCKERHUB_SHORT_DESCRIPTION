@@ -1,1 +1,1 @@
-Hardened multi-arch Arcane Docker management UI on Debian 13 (rootless, 0 CVEs).
+Web UI to manage Docker containers, stacks, images & volumes. Rootless Debian 13, 0 fixable CVEs.
